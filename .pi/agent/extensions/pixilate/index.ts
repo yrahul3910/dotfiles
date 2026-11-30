@@ -16,7 +16,7 @@ export default function (pi: ExtensionAPI) {
         try {
             const backgroundColor = await getTerminalBackgroundColor();
             background = classifyBackground(backgroundColor);
-        } catch {}
+        } catch { }
 
         const characterNames = (
             process.env.PIXILATE_CHARACTERS ?? DEFAULT_CHARACTERS
@@ -42,7 +42,7 @@ export default function (pi: ExtensionAPI) {
 
                     const clearPreviousImage =
                         previousImageId !== undefined &&
-                        getCapabilities().images === "kitty"
+                            getCapabilities().images === "kitty"
                             ? deleteKittyImage(previousImageId)
                             : "";
 
@@ -53,7 +53,7 @@ export default function (pi: ExtensionAPI) {
                         ),
                     ];
                 },
-                invalidate(): void {},
+                invalidate(): void { },
             };
         });
 
