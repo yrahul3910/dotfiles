@@ -26,7 +26,7 @@
     "dock": "bottom",
   },
   "preferred_line_length": 120,
-  "soft_wrap": "preferred_line_length",
+  "soft_wrap": "prefer_line",
   "ssh_connections": [
     {
       "host": "dev.ryedida.me",
@@ -42,7 +42,9 @@
     "dock": "right",
   },
   "agent": {
-    "sidebar_side": "right",
+    "threads_sidebar": {
+      "position": "right",
+    },
     "dock": "right",
     "default_model": {
       "provider": "copilot_chat",
@@ -79,7 +81,7 @@
   },
   "languages": {
     "Python": {
-      "language_servers": ["basedpyright", "ruff"],
+      "language_servers": ["ty", "ruff"],
       "format_on_save": "on",
       "formatter": [
         {
