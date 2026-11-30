@@ -91,6 +91,36 @@ export const BUNNY: CharacterSprite = {
     speed: 1,
 };
 
+const PENGUIN_STAND = pad([
+    "     KK   ",
+    "   KKKKK  ",
+    "  KKKKK   ",
+    "  KKKK E  ",
+    "  KKKK EY ",
+    "  KKKKYYY ",
+    " KKKKKKYY ",
+    " KKKKKK Y ",
+    " KKKKK    ",
+    " KKKKK  K ",
+    " KKKKKK  K",
+    "KKKKKKKK K",
+    "KKKKKKKKK ",
+    "KKKKKKKKKK",
+    "KKKKKKKKKY",
+    "KKKKKKKKYY",
+    "KKKKKKKKYY",
+    "KKKKKKKYYY",
+]);
+
+export const PENGUIN: CharacterSprite = {
+    name: "bunny",
+    walk: [PENGUIN_STAND, PENGUIN_STAND],
+    jump: PENGUIN_STAND,
+    blink: { E: "W" },
+    gait: "hop",
+    speed: 1,
+};
+
 // A round-faced little guy, front-facing, legs alternating as he shuffles.
 const GUY_WALK_A = pad([
     "   KKKK   ",
@@ -305,6 +335,7 @@ export const CHARACTERS: Record<string, CharacterSprite> = {
     guy: GUY,
     cat: CAT,
     crab: CRAB,
+    penguin: PENGUIN
 };
 
 // One foreground bush. Spaces are transparent, so only the leaf/trunk pixels
