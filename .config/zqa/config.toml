@@ -10,7 +10,7 @@ max_tokens = 64000
 reasoning_effort = "high"
 
 [openai]
-model = "gpt-6.1-sol"
+model = "gpt-6.2-sol"
 max_tokens = 64000
 embedding_model = "text-embedding-3-large"
 embedding_dims = 3072
