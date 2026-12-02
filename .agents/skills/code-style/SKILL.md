@@ -137,7 +137,7 @@ However: if there is a nicer way and the effort to change it is not significant,
 ## Code shape smells
 
 - **Data clumps**: always passing `(userId, orgId, accountId)` together → make a struct. Same for `(start, end)`, `(x, y)`, `(key, value)`.
-- Code clumps: separate logical blocks of code with a blank line.
+- Code clumps: see [Blank lines are not optional](#blank-lines-are-not-optional). Not a smell to tolerate in existing code; a defect to fix in yours.
 - Don't return different shapes from one function (sometimes a list, sometimes a single item, sometimes `null`). Pick one, or expose two functions.
 - Rely on invariants in the code. If an argument is typed `usize`, there is no need for a `if (arg < 0)`. If an argument is typed as an `int`, don't "make sure", believe it, and let the type checker bring up issues. If a function is called after some invariants are checked, don't recheck inside the function. Either avoid the pre-call check, or remove it from the function and document that invariant in the function's docstring.
 - For the items in this section, if the current code has these smells, follow the current code style, but bring up the possible refactor to the user if your own code has to use these smells.
@@ -145,7 +145,7 @@ However: if there is a nicer way and the effort to change it is not significant,
 ## Comments
 
 - **No decorative separators or banners** (`# -------- Section --------`, ASCII art headers). Well-structured code is navigable without them; if a file needs visual dividers, it needs splitting.
-- **Comments explain *why*, not *what*.** Don't narrate code that already says what it does. Explain the non-obvious: a tricky invariant, a workaround, a reason for an unusual choice.
+- **Inline comments explain *why*.** Don't narrate code that already says what it does. Explain the non-obvious: a tricky invariant, a workaround, a reason for an unusual choice. API documentation also explains what callers can rely on; follow the docstring guidance below.
 - **Match the tone of the codebase.** Read a few existing comments before writing your own. If this codebase's comments are whimsical or full of references, write in that register; if they are strictly design-and-algorithm notes, keep yours dry and technical. Don't impose your own voice on a codebase that has one.
 - **Don't reference the pre-refactor state.** Write changed code as if the current version is the only one that ever existed. No "old schema", "previously now uses", "changed from X", "formerly". The reader has no access to what was there before and no reason to care; that context lives in git, not the source.
 - **Don't narrate the change as a contrast.** When you edit code (including fixing code the user just wrote and asked you to review), don't describe the result by pointing at what it replaced: no "instead of X", "rather than the previous Y", "changed to use Z". The reader sees only the current code; contrasting it against a version they never saw is noise. This is distinct from a genuine rationale comment: "we avoid X here because it deadlocks under load" earns its place when the choice is non-obvious and a reader would plausibly reach for X. The test: does the comment explain a live decision the next reader faces, or just recount the diff? Keep the former, cut the latter.
@@ -177,6 +177,10 @@ For example, a file-writing function could explain its failure guarantee without
 - **Don't use the em-dash character.** Use `-`, or `--` where an em-dash genuinely reads better, and let the editor's font and ligatures handle rendering. Follow the Chicago Manual of Style: no spaces around the double-hyphen em-dash substitute.
 - **No other "smart" punctuation** either: use straight quotes, `...` for an ellipsis, and plain hyphens. Let tooling render glyphs; don't paste them in.
 
+## Markdown prose
+
+When writing or editing Markdown, follow the [Markdown rule in `unslop`](../unslop/SKILL.md#markdown) for source lines, enforced width limits, and structural exceptions.
+
 ## Naming
 
 - Names reveal intent and match the codebase's conventions and casing.
@@ -207,10 +211,6 @@ This is the part that separates competent from good.
 
 ## Before you call it done
 
-- Verify proportionally to the risk: formatter + linter on changed files and a
-  typecheck/build of the affected package, always. Behavior changes also get
-  the tests covering the changed behavior, run narrowly (`cargo test -p ...`,
-  `pytest ... -k ...`). The full suite only for cross-cutting changes or when
-  asked.
+- Verify proportionally to the risk: formatter + linter on changed files and a typecheck/build of the affected package, always. Behavior changes also get the tests covering the changed behavior, run narrowly (`cargo test -p ...`, `pytest ... -k ...`). The full suite only for cross-cutting changes or when asked.
 - Report honestly: if something fails or you skipped a step, say so with the output--don't claim green when it's not.
 - Re-read your own diff as a reviewer would. If anything in it would make *you* leave a comment, fix it first.

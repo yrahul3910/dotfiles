@@ -93,9 +93,7 @@ function git(...args: string[]): string {
   } catch (error) {
     // SAFETY: execFileSync failures carry the child's stderr on the thrown error.
     const stderr = (error as { stderr?: string }).stderr ?? String(error);
-    console.error(
-      `no-slop-ts: git ${args[0]} failed: ${stderr.toString().trim()}`,
-    );
+    console.error(`no-slop-ts: git ${args[0]} failed: ${stderr.toString().trim()}`);
     process.exit(2);
   }
 }
@@ -113,6 +111,7 @@ function changedLines(base: string): Map<string, [number, number][]> {
 
   const diff = git("-C", root, "diff", "-U0", base, "--", ...pathspecs);
   let current: string | null = null;
+
   for (const line of diff.split("\n")) {
     if (line.startsWith("+++ ")) {
       const name = line.slice(4);
@@ -129,56 +128,33 @@ function changedLines(base: string): Map<string, [number, number][]> {
     }
   }
 
-  const untracked = git(
-    "-C",
-    root,
-    "ls-files",
-    "--others",
-    "--exclude-standard",
-    "--",
-    ...pathspecs,
-  );
+  const untracked = git("-C", root, "ls-files", "--others", "--exclude-standard", "--", ...pathspecs);
   for (const name of untracked.split("\n")) {
     if (name) changed.set(resolve(root, name), [WHOLE_FILE]);
   }
 
   for (const path of changed.keys()) {
-    if (
-      !existsSync(path) ||
-      DECLARATION_FILE.test(path) ||
-      path.startsWith(SKILL_DIR + "/")
-    ) {
+    if (!existsSync(path) || DECLARATION_FILE.test(path) || path.startsWith(SKILL_DIR + "/")) {
       changed.delete(path);
     }
   }
+
   return changed;
 }
 
 /** Whether the repo's root package.json declares a direct `effect` dependency. */
 function usesEffect(): boolean {
-  const root = spawnSync("git", ["rev-parse", "--show-toplevel"], {
-    encoding: "utf-8",
-  });
+  const root = spawnSync("git", ["rev-parse", "--show-toplevel"], { encoding: "utf-8" });
   const dir = root.status === 0 ? root.stdout.trim() : process.cwd();
   const manifest = join(dir, "package.json");
   if (!existsSync(manifest)) return false;
 
   try {
     // SAFETY: only probed for an "effect" key; a malformed manifest lands in the catch.
-    const pkg = JSON.parse(readFileSync(manifest, "utf-8")) as Record<
-      string,
-      Record<string, string>
-    >;
-    const sections = [
-      "dependencies",
-      "devDependencies",
-      "peerDependencies",
-      "optionalDependencies",
-    ];
+    const pkg = JSON.parse(readFileSync(manifest, "utf-8")) as Record<string, Record<string, string>>;
+    const sections = ["dependencies", "devDependencies", "peerDependencies", "optionalDependencies"];
 
-    return sections.some(
-      (section) => pkg[section] !== undefined && "effect" in pkg[section],
-    );
+    return sections.some((section) => pkg[section] !== undefined && "effect" in pkg[section]);
   } catch {
     return false;
   }
@@ -198,10 +174,7 @@ interface OxlintDiagnostic {
 }
 
 function runOxlint(paths: string[], effect: boolean): Finding[] {
-  const config = join(
-    SKILL_DIR,
-    effect ? "oxlintrc.effect.json" : "oxlintrc.json",
-  );
+  const config = join(SKILL_DIR, effect ? "oxlintrc.effect.json" : "oxlintrc.json");
   const proc = spawnSync(
     process.execPath,
     [OXLINT_BIN, "-c", config, "--format", "json", ...paths],
@@ -209,16 +182,16 @@ function runOxlint(paths: string[], effect: boolean): Finding[] {
   );
 
   let raw: { diagnostics?: OxlintDiagnostic[] };
+
   try {
     raw = JSON.parse(proc.stdout);
   } catch {
-    console.error(
-      `no-slop-ts: oxlint failed:\n${(proc.stderr || proc.stdout).trim()}`,
-    );
+    console.error(`no-slop-ts: oxlint failed:\n${(proc.stderr || proc.stdout).trim()}`);
     process.exit(2);
   }
 
   const findings: Finding[] = [];
+
   for (const diag of raw.diagnostics ?? []) {
     const label = diag.labels?.[0];
     if (!label) continue; // no span to anchor a finding to
@@ -226,10 +199,7 @@ function runOxlint(paths: string[], effect: boolean): Finding[] {
     // Span offsets count UTF-8 bytes. A span that ends just after a newline stops on the line before.
     const path = resolve(diag.filename);
     const { offset, length } = label.span;
-    const covered =
-      readSource(path)
-        ?.bytes.subarray(offset, offset + length)
-        .toString("utf-8") ?? "";
+    const covered = readSource(path)?.bytes.subarray(offset, offset + length).toString("utf-8") ?? "";
     const breaks = covered.replace(/\n$/, "").split("\n").length - 1;
 
     findings.push({
@@ -238,12 +208,13 @@ function runOxlint(paths: string[], effect: boolean): Finding[] {
       endLine: label.span.line + breaks,
       column: label.span.column,
       span: label.span.length,
-      code: diag.code.replace(/^([\w-]+)\((.+)\)$/, "$1/$2"),
+      code: diag.code.replace(/^([@\w/-]+)\((.+)\)$/, "$1/$2"),
       message: diag.message,
       help: diag.help,
       level: diag.severity === "warning" ? "warn" : "error",
     });
   }
+
   return findings;
 }
 
@@ -255,11 +226,7 @@ function runOxlint(paths: string[], effect: boolean): Finding[] {
  * single-line finding gets a caret span under its columns, clipped to the end of the line. A multi-line finding prints
  * every line it covers, eliding the middle once there are more than `MAX_EXCERPT` of them so both ends stay visible.
  */
-function render(
-  finding: Finding,
-  lines: string[] | undefined,
-  color: boolean,
-): string {
+function render(finding: Finding, lines: string[] | undefined, color: boolean): string {
   const label = finding.level === "warn" ? "warning" : "error";
   const tint = color ? LEVEL_COLORS[finding.level] : "";
   const accent = color ? BLUE : "";
@@ -268,21 +235,11 @@ function render(
   const rel = relative(process.cwd(), finding.path) || finding.path;
   const last = Math.min(finding.endLine, lines?.length ?? 0);
 
-  const covered = Array.from(
-    { length: Math.max(last - finding.line + 1, 0) },
-    (_, i) => finding.line + i,
-  );
-  const elided = [
-    ...covered.slice(0, EXCERPT_EDGE),
-    null,
-    ...covered.slice(-EXCERPT_EDGE),
-  ];
+  const covered = Array.from({ length: Math.max(last - finding.line + 1, 0) }, (_, i) => finding.line + i);
+  const elided = [...covered.slice(0, EXCERPT_EDGE), null, ...covered.slice(-EXCERPT_EDGE)];
   const numbers = covered.length > MAX_EXCERPT ? elided : covered;
 
-  const width = Math.max(
-    String(last || finding.line).length,
-    numbers.includes(null) ? 3 : 1,
-  );
+  const width = Math.max(String(last || finding.line).length, numbers.includes(null) ? 3 : 1);
   const gutter = `${" ".repeat(width)} ${accent}|${reset}`;
   const out = [
     `${tint}${label}[${finding.code}]${reset}${bold}: ${finding.message}${reset}`,
@@ -306,18 +263,12 @@ function render(
       out.push(gutter);
     } else {
       const display = (lines[finding.line - 1] ?? "").replaceAll("\t", " ");
-      const span = Math.max(
-        Math.min(finding.span, display.length - finding.column + 1),
-        1,
-      );
-      out.push(
-        `${gutter} ${" ".repeat(finding.column - 1)}${tint}${"^".repeat(span)}${reset}`,
-      );
+      const span = Math.max(Math.min(finding.span, display.length - finding.column + 1), 1);
+      out.push(`${gutter} ${" ".repeat(finding.column - 1)}${tint}${"^".repeat(span)}${reset}`);
     }
   }
 
-  if (finding.help)
-    out.push(`${" ".repeat(width)} ${accent}=${reset} help: ${finding.help}`);
+  if (finding.help) out.push(`${" ".repeat(width)} ${accent}=${reset} help: ${finding.help}`);
   return out.join("\n");
 }
 
@@ -329,17 +280,17 @@ function main(): number {
   let effect: boolean | null = null;
 
   const argv = process.argv.slice(2);
+
   for (let i = 0; i < argv.length; i++) {
     const arg = argv[i];
+
     if (arg === "--base") base = argv[++i] ?? base;
     else if (arg === "--all") all = true;
     else if (arg === "--strict") strict = true;
     else if (arg === "--effect") effect = true;
     else if (arg === "--no-effect") effect = false;
     else if (arg === "--help" || arg === "-h") {
-      console.log(
-        "usage: no-slop-ts [--base REF] [--all] [--strict] [--effect|--no-effect] [PATH...]",
-      );
+      console.log("usage: no-slop-ts [--base REF] [--all] [--strict] [--effect|--no-effect] [PATH...]");
       return 0;
     } else if (arg.startsWith("-")) {
       console.error(`no-slop-ts: unknown option ${arg}`);
@@ -348,10 +299,9 @@ function main(): number {
   }
 
   let scope: Map<string, [number, number][]>;
+
   if (paths.length > 0) {
-    scope = new Map<string, [number, number][]>(
-      paths.map((p) => [resolve(p), [WHOLE_FILE]]),
-    );
+    scope = new Map<string, [number, number][]>(paths.map((p) => [resolve(p), [WHOLE_FILE]]));
   } else {
     scope = changedLines(base);
     if (all) {
@@ -374,24 +324,18 @@ function main(): number {
 
   const findings = runOxlint(targets, effect ?? usesEffect())
     .filter(touched)
-    .toSorted(
-      (a, b) =>
-        a.path.localeCompare(b.path) || a.line - b.line || a.column - b.column,
-    );
+    .toSorted((a, b) => a.path.localeCompare(b.path) || a.line - b.line || a.column - b.column);
 
   const color = colorEnabled();
+
   if (findings.length === 0) {
     const [green, reset] = color ? [GREEN, RESET] : ["", ""];
-    console.log(
-      `${green}no-slop-ts: clean (${targets.length} path(s) checked)${reset}`,
-    );
+    console.log(`${green}no-slop-ts: clean (${targets.length} path(s) checked)${reset}`);
 
     return 0;
   }
 
-  const blocks = findings.map((finding) =>
-    render(finding, readSource(finding.path)?.lines, color),
-  );
+  const blocks = findings.map((finding) => render(finding, readSource(finding.path)?.lines, color));
   console.log(blocks.join("\n\n"));
 
   const errors = findings.filter((f) => f.level === "error").length;
