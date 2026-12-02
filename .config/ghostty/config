@@ -64,15 +64,16 @@
 font-family = "Maple Mono"
 font-size = 14
 font-feature = calt,cv01,cv02,cv05,cv08,cv65,cv66,cv31,cv34,cv35,cv36,cv37,cv38,cv41
-adjust-underline-position = 6
 adjust-cell-height = 30%
+adjust-underline-position = 5%
 
 # font-family = "CommitMono-v1"
 # font-family-bold = "CommitMono-v1"
 # font-family-italic = "CommitMono-v1"
 # font-family-bold-italic = "CommitMono-v1"
-# adjust-cell-height = 20
-# font-thicken = true
+# font-size = 14
+# adjust-cell-height = 30%
+# adjust-underline-position = 10%
 
 # 
 # font-family = "FiraCode Nerd Font"
