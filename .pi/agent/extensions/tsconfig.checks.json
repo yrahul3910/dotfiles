@@ -6,8 +6,9 @@
         "tokens-per-second/*.ts",
         "pr-review/*.ts",
         "prompt-history/*.ts",
-        "cat/*.ts",
         "recap/*.ts",
+        "pr-babysit/*.ts",
+        "cat/*.ts",
         "worktree/*.ts"
     ]
 }
