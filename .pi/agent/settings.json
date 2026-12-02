@@ -1,6 +1,6 @@
 {
   "defaultProvider": "github-copilot",
-  "defaultModel": "gemini-4-carbon",
+  "defaultModel": "gemini-4-neon",
   "defaultThinkingLevel": "low",
   "editorPaddingX": 0,
   "promptHistoryScope": "project",

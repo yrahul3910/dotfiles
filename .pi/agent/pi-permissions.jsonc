@@ -70,6 +70,7 @@
     "set_reasoning_effort": "allow",
     "mcp__firecrawl__firecrawl_search": "allow",
     "mcp__firecrawl__firecrawl_scrape": "allow",
+    "mcp__firecrawl__firecrawl_developer_search": "allow",
     "Agent": "allow",
     "codemode": "allow",
   },
