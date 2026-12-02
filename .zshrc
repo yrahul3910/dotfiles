@@ -50,6 +50,7 @@ function update_stuff() {
     brew update -f && brew upgrade -y
     mise upgrade && mise prune -y
     rustup self update
+    pi update --extensions
 
     command -v cargo-install-update >/dev/null && cargo install-update -a
 }
@@ -245,3 +246,5 @@ export PATH="$BUN_INSTALL/bin:$PATH"
 export SOPS_AGE_KEY_FILE=~/.config/sops/age/keys.txt
 # Toolchains (Node, Rust, Python, uv) from ~/.config/mise/config.toml
 command -v mise >/dev/null && eval "$(mise activate zsh)"
+
+[[ -f "$HOME/.zshrc.work" ]] && source "$HOME/.zshrc.work"
