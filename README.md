@@ -16,6 +16,19 @@ All packages such as CLI tools, casks, and Go/Cargo binaries live in the [`Brewf
 
 Dotfiles are linked with `stow --no-folding --restow .`, so every directory under `~` is a real directory and only tracked files are symlinks. Git hooks in `.githooks` run `sync-links.sh` after every commit, pull, checkout, and rebase, so added, renamed, and deleted files are linked or unlinked automatically. It also removes links left behind when a whole folder is deleted, which stow misses. For changes you have not committed yet, run `./sync-links.sh` yourself; `./sync-links.sh --dry-run` shows what it would do. `setup.sh` turns the hooks on in each new clone. Paths that must never be linked go in `.stow-local-ignore`. The exception is `.pi/agent/extensions`, which `setup.sh` links as one directory because Pi resolves extension imports from the link path and needs the repo's `node_modules` next to each extension.
 
+## Branches
+
+`master` is the default setup. `copilot` is the same setup with GitHub Copilot as the model provider. Everything outside the list below should be identical on both branches; when a change lands on one branch, bring it to the other.
+
+Intended differences on `copilot`:
+
+* Neovim: `copilot_enabled = true` in `.config/nvim/init.lua`, which installs `copilot.lua`, `copilot-lsp`, and `blink-cmp-copilot`. `nvim-pack-lock.json` differs to match, and gitsigns sets `watch_gitdir = { enable = false }`.
+* pi: `.pi/agent/settings.json` defaults to the `github-copilot` provider, and `.pi/agent/swarm/config.json` uses Copilot and Codex models. `.pi/agent/pi-permissions.jsonc` uses a different `autoReviewer` and allows `cargo test`.
+* reviewdeck: `.config/reviewdeck/config.json` uses the `github-copilot` provider.
+* git: `.gitconfig` does not sign commits and turns on `fsmonitor` and `splitindex`.
+* mise: `.config/mise/config.toml` has no nightly Rust toolchain and no `mr-boxington`.
+* OpenCode: `.config/opencode/opencode.jsonc` differs; OpenCode is being deprecated, so this is not kept in sync.
+
 ## Requirements
 
 * GNU Stow
