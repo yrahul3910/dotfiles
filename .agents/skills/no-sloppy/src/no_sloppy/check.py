@@ -310,6 +310,7 @@ def main() -> int:
     elif args.all:
         scope = {path: [WHOLE_FILE] for path in scope}
 
+    # T201 suppressions below: print is this CLI's output channel
     if not scope:
         print("no-sloppy: no changed Python files")  # noqa: T201
         return 0
