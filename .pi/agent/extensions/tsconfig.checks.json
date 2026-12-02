@@ -8,6 +8,7 @@
         "prompt-history/*.ts",
         "recap/*.ts",
         "pr-babysit/*.ts",
+        "cat/*.ts",
         "worktree/*.ts"
     ]
 }
