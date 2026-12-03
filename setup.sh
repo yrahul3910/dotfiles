@@ -126,6 +126,28 @@ install_maple_mono_nf() {
     "$REPO/setup-maple-mono.sh"
 }
 
+install_commit_mono() {
+    local archive="$REPO/CommitMono-v1V143.tar.xz"
+    [[ -f "$archive" ]] || return 0
+    step "Installing CommitMono-v1..."
+    local dest
+    if [[ "$OS" == "Darwin" ]]; then
+        dest="$HOME/Library/Fonts"
+    else
+        dest="${XDG_DATA_HOME:-$HOME/.local/share}/fonts/CommitMono-v1"
+    fi
+    mkdir -p "$dest"
+    local tmp
+    tmp=$(mktemp -d)
+    tar -xJf "$archive" -C "$tmp" --strip-components=1 --include='*.otf' 2>/dev/null \
+        || tar -xJf "$archive" -C "$tmp" --strip-components=1 --wildcards '*.otf'
+    cp "$tmp"/*.otf "$dest/"
+    rm -rf "$tmp"
+    if [[ "$OS" != "Darwin" ]] && have fc-cache; then
+        fc-cache -f "$dest"
+    fi
+}
+
 # herdr records plugins in ~/.config/herdr/plugins.json with absolute paths, so
 # they are installed here instead of linked.
 setup_herdr_plugins() {
@@ -278,6 +300,7 @@ main() {
     install_toolchains
     install_packages
     install_maple_mono_nf
+    install_commit_mono
     setup_herdr_plugins
     setup_shell
     setup_kanata
