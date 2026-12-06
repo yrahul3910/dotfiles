@@ -48,6 +48,7 @@
     bd = branch -D
     c = checkout
     cm = commit -m
+    cmn = commit --no-gpg-sign -m
     cp = cherry-pick
     cpc = cherry-pick --continue
     d = diff
