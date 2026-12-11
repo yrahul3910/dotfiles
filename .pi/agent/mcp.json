@@ -5,6 +5,9 @@
       "toolExposure": {
         "people_company_enrich": "hidden"
       }
+    },
+    "linear": {
+      "url": "https://mcp.linear.app/mcp"
     }
   }
 }
