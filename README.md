@@ -23,7 +23,7 @@ Dotfiles are linked with `stow --no-folding --restow .`, so every directory unde
 Intended differences on `copilot`:
 
 * Neovim: `copilot_enabled = true` in `.config/nvim/init.lua`, which installs `copilot.lua`, `copilot-lsp`, and `blink-cmp-copilot`. `nvim-pack-lock.json` differs to match, and gitsigns sets `watch_gitdir = { enable = false }`.
-* pi: `.pi/agent/settings.json` defaults to the `github-copilot` provider, and `.pi/agent/swarm/config.json` uses Copilot and Codex models. `.pi/agent/pi-permissions.jsonc` uses a different `autoReviewer` and allows `cargo test`.
+* pi: `.pi/agent/settings.json` defaults to the `github-copilot` provider, and `.pi/agent/swarm/config.json` uses Copilot and Codex models. `.pi/agent/pi-permissions.jsonc` uses a different `autoReviewer` and allows `cargo test`. `.pi/agent/mcp.json` does not include Linear.
 * reviewdeck: `.config/reviewdeck/config.json` uses the `github-copilot` provider.
 * git: `.gitconfig` does not sign commits and turns on `fsmonitor` and `splitindex`.
 * mise: `.config/mise/config.toml` has no nightly Rust toolchain and no `mr-boxington`.
