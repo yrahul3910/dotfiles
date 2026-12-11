@@ -25,6 +25,9 @@
       "no-slop-ts",
     ],
     "registryOverrides": {
+      "gh": {
+        "safeSubcommands": ["issue view", "pr view"],
+      },
       "jj": {
         "safeSubcommands": [
           "bookmark list",
