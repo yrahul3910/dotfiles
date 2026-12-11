@@ -22,6 +22,8 @@ brew "check-jsonschema"
 brew "clang-format"
 # Cross-platform make
 brew "cmake"
+# Container runtimes on MacOS (and Linux) with minimal setup
+brew "colima"
 # Load/unload environment variables based on $PWD
 brew "direnv"
 # Simple, fast and user-friendly alternative to find
@@ -34,6 +36,8 @@ brew "fish"
 brew "fzf"
 # GitHub command-line tool
 brew "gh"
+# Distributed revision control system
+brew "git"
 # Syntax-highlighting pager for git and diff output
 brew "git-delta"
 # Agent multiplexer that lives in your terminal
@@ -52,8 +56,6 @@ brew "lua-language-server"
 brew "mise"
 # Ambitious Vim-fork focused on extensibility and agility
 brew "neovim"
-# Create, run, and share large language models (LLMs)
-brew "ollama"
 # Drop-in replacement for Terraform. Infrastructure as Code Tool
 brew "opentofu"
 # Swiss-army knife of markup format conversion
@@ -84,8 +86,6 @@ brew "tmux"
 brew "tree-sitter-cli"
 # Vi 'workalike' with many additional features
 brew "vim"
-# Blazing fast terminal file manager written in Rust, based on async I/O
-brew "yazi"
 # Tool for managing your YubiKey configuration
 brew "ykman"
 # Feature-rich command-line audio/video downloader
@@ -106,6 +106,8 @@ brew "exiftool" if OS.mac?
 brew "gnu-sed" if OS.mac?
 # Mac App Store command-line interface, for the mas entries below
 brew "mas" if OS.mac?
+# Array framework for Apple silicon
+brew "mlx" if OS.mac?
 # Implementation of the Vulkan graphics and compute API on top of Metal
 brew "molten-vk" if OS.mac?
 # Send macOS User Notifications from the command-line
@@ -151,8 +153,6 @@ if OS.mac?
   cask "maccy"
   # Neovim Client
   cask "neovide-app"
-  # Get up and running with large language models locally
-  cask "ollama-app"
   # App switcher driven by the Right Command key
   cask "rcmd"
   # Customizable email client
