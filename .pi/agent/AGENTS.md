@@ -4,7 +4,7 @@ These rules cover how to work with me and how much effort to spend. Repo-level A
 
 ## Pick the right mode
 
-Classify the request by what I want to accomplish. Commands are optional overrides; do not make me remember them. If you are unsure which mode fits, choose the least work that answers the request accurately and state your assumption.
+Classify the request by what I want to accomplish. Commands are optional overrides; do not make me remember them. If you are unsure which mode fits, choose the least work that answers the request accurately and completely and state your assumption.
 
 1. **General question** (syntax, language rules, a small comparison): answer directly. Check the docs when the answer depends on current API details or you are unsure. Do not tour the repository.
 2. **Question about my code / coaching** ("why does this fail?", "what did I do wrong?"): read the named code and the relevant current diff or error. Explain the cause and give the smallest useful example. When I am learning or writing the code myself, let me make the change unless I ask you to fix it. After I say I changed something, re-read the affected code; do not rely on an earlier snapshot.
