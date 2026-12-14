@@ -71,10 +71,10 @@ if defaults read com.apple.finder &>/dev/null; then
     # Rex settings
     defaults write com.superlogical.rex Workspace.animationStyle -string "off"
     defaults write com.superlogical.rex Workspace.paneDensity -string "compact"
-    defaults write com.superlogical.rex Workspace.terminalFontName -string "CommitMono-v1"
-    defaults write com.superlogical.rex Workspace.terminalFontPointSize -float 16
+    defaults write com.superlogical.rex Workspace.terminalFontName -string "CommitMono-v2"
+    defaults write com.superlogical.rex Workspace.terminalFontPointSize -float 15
     defaults write com.superlogical.rex Workspace.terminalSmoothScrolling -int 1
-    defaults write com.superlogical.rex Workspace.terminalCellHeightPercent -int 35
+    defaults write com.superlogical.rex Workspace.terminalCellHeightPercent -int 20
     # Settings shows a zero, non-custom blink interval as Blink speed "Off".
     defaults write com.superlogical.rex Workspace.terminalCursorBlinkIntervalMilliseconds -int 0
     defaults write com.superlogical.rex Workspace.terminalCursorBlinkUsesCustomInterval -bool false
