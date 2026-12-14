@@ -127,14 +127,14 @@ install_maple_mono_nf() {
 }
 
 install_commit_mono() {
-    local archive="$REPO/CommitMono-v1V143.tar.xz"
+    local archive="$REPO/CommitMono-v2V143.tar.xz"
     [[ -f "$archive" ]] || return 0
-    step "Installing CommitMono-v1..."
+    step "Installing Commit Mono..."
     local dest
     if [[ "$OS" == "Darwin" ]]; then
         dest="$HOME/Library/Fonts"
     else
-        dest="${XDG_DATA_HOME:-$HOME/.local/share}/fonts/CommitMono-v1"
+        dest="${XDG_DATA_HOME:-$HOME/.local/share}/fonts/CommitMono-v2"
     fi
     mkdir -p "$dest"
     local tmp

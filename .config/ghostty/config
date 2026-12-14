@@ -61,19 +61,19 @@
 # adjust-cell-height = 30
 # adjust-underline-position = 8
 
-font-family = "Maple Mono"
-font-size = 14
-font-feature = calt,cv01,cv02,cv05,cv08,cv65,cv66,cv31,cv34,cv35,cv36,cv37,cv38,cv41
-adjust-cell-height = 30%
-adjust-underline-position = 5%
-
-# font-family = "CommitMono-v1"
-# font-family-bold = "CommitMono-v1"
-# font-family-italic = "CommitMono-v1"
-# font-family-bold-italic = "CommitMono-v1"
+# font-family = "Maple Mono"
 # font-size = 14
+# font-feature = calt,cv01,cv02,cv05,cv08,cv65,cv66,cv31,cv34,cv35,cv36,cv37,cv38,cv41
 # adjust-cell-height = 30%
-# adjust-underline-position = 10%
+# adjust-underline-position = 5%
+
+font-family = "CommitMono-v2"
+font-family-bold = "CommitMono-v2"
+font-family-italic = "CommitMono-v2"
+font-family-bold-italic = "CommitMono-v2"
+font-size = 15
+adjust-cell-height = 20%
+adjust-underline-position = 10%
 
 # 
 # font-family = "FiraCode Nerd Font"
@@ -161,7 +161,7 @@ font-synthetic-style = bold,italic,bold-italic
 # depending on your `window-inherit-font-size` setting. If that setting is
 # true, only the first window will be affected by this change since all
 # subsequent windows will inherit the font size of the previous window.
-font-size = 14
+# font-size = 14
 
 # A repeatable configuration to set one or more font variations values for
 # a variable font. A variable font is a single font, usually with a filename
