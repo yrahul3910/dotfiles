@@ -83,6 +83,12 @@ vim.api.nvim_create_autocmd('LspAttach', {
         vim.lsp.inlay_hint.enable(not vim.lsp.inlay_hint.is_enabled())
       end, '[L]SP [H]ints')
     end
+
+    if client and client.server_capabilities.codeLensProvider and vim.lsp.codelens then
+      nmap('<leader>lc', function()
+        vim.lsp.codelens.enable(not vim.lsp.codelens.is_enabled())
+      end, '[L]SP [C]ode lens')
+    end
   end,
 })
 
