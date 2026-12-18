@@ -155,7 +155,14 @@ vim.diagnostic.config {
   underline = { severity = { min = vim.diagnostic.severity.WARN } },
   virtual_text = true,
   virtual_lines = false,
-  jump = { float = true },
+  -- :h diagnostic-on-jump-example
+  jump = {
+    on_jump = function(diagnostic)
+      if diagnostic then
+        vim.diagnostic.open_float { scope = 'cursor', focus = false }
+      end
+    end,
+  },
 }
 
 -- Set highlight on search, but clear on pressing <Esc> in normal mode
