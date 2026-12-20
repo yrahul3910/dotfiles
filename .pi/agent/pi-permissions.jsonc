@@ -11,6 +11,8 @@
   "yoloMode": false,
   "bash": {
     "allow": [
+      "cargo build",
+      "cargo test",
       "cargo clippy",
       "cargo check",
       "cargo fmt",

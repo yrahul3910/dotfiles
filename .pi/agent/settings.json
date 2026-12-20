@@ -26,5 +26,6 @@
   "enableInstallTelemetry": false,
   "enableAnalytics": false,
   "steeringMode": "all",
-  "tuiMode": "fullscreen"
+  "tuiMode": "fullscreen",
+  "radiusIntroShown": true
 }
