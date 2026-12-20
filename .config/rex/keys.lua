@@ -22,6 +22,35 @@ rex.bind("shift+cmd+h", "pane.resize", { direction = "left", amount = 5 })
 rex.bind("shift+cmd+j", "pane.resize", { direction = "up", amount = 5 })
 rex.bind("shift+cmd+k", "pane.resize", { direction = "down", amount = 5 })
 
+-- Global font size updates all panes (1pt per press = 2 Settings steps); Shift updates only the focused pane.
+-- Uses settings.font_size so Cmd-0 resets to the configured default instead of Rex's built-in default.
+local settings = require("settings")
+
+rex.action({
+	name = "font_increase_all",
+	title = "Increase Font Size (All Panes)",
+	repeats = true,
+	run = function()
+		rex.client.queue("client.setting.terminal.typography.size", { increase = 2 })
+	end,
+})
+
+rex.action({
+	name = "font_decrease_all",
+	title = "Decrease Font Size (All Panes)",
+	repeats = true,
+	run = function()
+		rex.client.queue("client.setting.terminal.typography.size", { decrease = 2 })
+	end,
+})
+
+rex.bind("cmd+=", "font_increase_all")
+rex.bind("cmd+-", "font_decrease_all")
+rex.bind("cmd+[Digit0]", "client.setting.terminal.typography.size", { value = settings.font_size })
+rex.bind("shift+cmd+=", "client.font.increase")
+rex.bind("shift+cmd+-", "client.font.decrease")
+rex.bind("shift+cmd+[Digit0]", "client.font.reset")
+
 -- Rex has no repeat window like tmux's bind -r, so focus moves stay active until Escape or Enter.
 rex.mode("focus", { exclusive = true })
 rex.bind("ctrl+a>w", "client.mode.enter", { name = "focus" })
