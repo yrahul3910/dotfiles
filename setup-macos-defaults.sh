@@ -69,10 +69,18 @@ if defaults read com.apple.finder &>/dev/null; then
     defaults write com.apple.Terminal NewTabWorkingDirectoryBehavior -int 1
 
     # Rex settings
+    # Rex has no Lua setting API for terminal font size yet, so writing `Workspace.terminalFontPointSize`
+    # via `defaults` is still the right place to configure the initial preference. Because
+    # `client.setting.terminal.typography.size` mutates the same `defaults` key in place,
+    # reading `defaults` at reset time would return the zoomed size rather than the original
+    # default, and `{ reset = true }` restores Rex's built-in default instead of what's configured
+    # here. This is... certainly one way to do it I suppose.
+    SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+    REX_FONT_SIZE="$(sed -n 's/.*font_size[[:space:]]*=[[:space:]]*\([0-9.]*\).*/\1/p' "$SCRIPT_DIR/.config/rex/settings.lua")"
     defaults write com.superlogical.rex Workspace.animationStyle -string "off"
     defaults write com.superlogical.rex Workspace.paneDensity -string "compact"
     defaults write com.superlogical.rex Workspace.terminalFontName -string "CommitMono-v2"
-    defaults write com.superlogical.rex Workspace.terminalFontPointSize -float 15
+    defaults write com.superlogical.rex Workspace.terminalFontPointSize -float "${REX_FONT_SIZE:?missing font_size in .config/rex/settings.lua}"
     defaults write com.superlogical.rex Workspace.terminalSmoothScrolling -int 1
     defaults write com.superlogical.rex Workspace.terminalCellHeightPercent -int 20
     # Settings shows a zero, non-custom blink interval as Blink speed "Off".
