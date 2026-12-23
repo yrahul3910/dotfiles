@@ -46,7 +46,7 @@ function createFishOperations(): BashOperations {
             await access(cwd, constants.F_OK);
             if (signal?.aborted) throw new Error("aborted");
 
-            const child = spawn(fish, ["-ic", command], {
+            const child = spawn(fish, ["-c", command], {
                 cwd,
                 detached: process.platform !== "win32",
                 env: { ...process.env, ...env, PWD: cwd },
