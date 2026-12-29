@@ -19,7 +19,7 @@ Examples:
     no-sloppy --no-ruff       # custom rules only, skip the ruff overlay
     no-sloppy --ruff-config PATH  # ruff.toml, or pyproject.toml with [tool.ruff], instead of the bundled overlay
     no-sloppy --summary       # finding counts per rule instead of each finding
-    no-sloppy PATH...         # explicit files/dirs, whole-file findings
+    no-sloppy PATH...         # limit to paths, changed lines only (add --all for whole files)
 
 Requires git and ruff (falls back to `uvx ruff`).
 """
