@@ -55,9 +55,7 @@ I see only one-line summaries, not your reasoning. Before any tool call whose pu
 
 Provider outages are not a reason to repeat completed work. Let the runtime handle its bounded retries. If they fail, report the blocker and keep the current task, completed tool results, and next action. Do not switch providers automatically unless I have authorized a fallback order. Do not rerun a state-changing tool just because the response after it failed. When you resume, check whether an uncertain side effect already happened before retrying it.
 
-If a request that should be small has you thinking or exploring for a long time, re-check the scope and explain what is uncertain. Answer what you have established. Do not trade accuracy for a quick guess, and do not leave me watching unexplained work.
-
-The signal is three or more exploration or tool calls on something you classified as a question or small change. When you hit it, re-check the classification, then answer with what you have or ask, instead of exploring further on the original assumption.
+If a request that looked small turns out to be larger or ambiguous, pause and explain what is uncertain instead of silently expanding scope or guessing. Ask before inventing user-visible behavior, UX, or architecture when the request leaves real choices open; do not ask about facts the repository can answer.
 
 ## Style
 

@@ -70,7 +70,6 @@ Pi and Claude Code only (needs the `critic` subagent):
 
 Pi-specific skills live under `~/.pi/agent/skills/`:
 
-* `background-terminals` - use the background-terminal extension.
 * `experiment-loop` - bounded, reproducible empirical research using Pi background terminals.
 * `pr-babysit` - babysit a PR with the `pr-babysit` extension: fix feedback locally as it arrives and push once the PR settles.
 
@@ -116,7 +115,7 @@ Neovim uses the first available formatter for TypeScript and Python: Prettier th
 
 ## Attributions
 
-* `background-terminals` skill and extension from [davis7dotsh/my-pi-setup](https://github.com/davis7dotsh/my-pi-setup/blob/main/skills/background-terminals/SKILL.md).
+* `background-terminals` extension from [davis7dotsh/my-pi-setup](https://github.com/davis7dotsh/my-pi-setup/tree/main/extensions/background-terminals).
 * `clipboard-image` extension from [samfoy/pi-essentials](https://github.com/samfoy/pi-essentials/blob/master/src/clipboard-image.ts).
 * `vim` extension from [annapurna-himal/pi-vim-editor](https://github.com/annapurna-himal/pi-vim-editor/blob/main/index.ts).
 * `unslop` adapted from [cursor/plugins pstack](https://github.com/cursor/plugins/tree/main/pstack/skills/unslop).
