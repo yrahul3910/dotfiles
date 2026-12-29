@@ -43,7 +43,6 @@ no-sloppy --strict     # warnings also fail the check
 no-sloppy --no-ruff    # custom rules only, skip the ruff overlay
 no-sloppy --ruff-config PATH  # use PATH (ruff.toml or pyproject.toml) instead of the bundled overlay
 no-sloppy --summary    # finding counts per rule instead of each finding
-no-sloppy PATH...      # explicit files/dirs, whole-file (dirs recurse)
 ```
 
 Findings have three levels: **errors** fail the check (exit 1); **warnings** are informational (exit 0, unless `--strict`); **heuristics** are best-effort pattern matches with known false positives -- they never affect the exit code and `--strict` does not promote them. Judge each heuristic finding rather than fixing mechanically. For ruff codes, the `WARN_CODES` table in [check.py](src/no_sloppy/check.py) decides between error and warning (stylistic families `D`, `ANN`, `E501`, `TD` warn); custom rules pick their own level, listed above. The default mode reports only findings that touch lines changed relative to `--base` (staged, unstaged, and untracked), so output is about the code just written, not the surrounding codebase. A multi-line finding (a wrapped statement, a prose paragraph) is reported when any of its lines changed, and prints all of its lines, eliding the middle of long spans.

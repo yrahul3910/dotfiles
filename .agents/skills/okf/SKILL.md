@@ -1,36 +1,36 @@
 ---
 name: okf
-description: Read, create, and update Open Knowledge Format (OKF) knowledge bundles — wikis of markdown concept files with YAML frontmatter, per Google's OKF v0.1 spec. Use when browsing or consuming an OKF bundle, when asked to create a knowledge wiki for a codebase or data system, or when editing a directory of .md files that carry `type:` frontmatter alongside index.md/log.md files. Covers the frontmatter schema, bundle-root-relative linking, index.md maintenance, and log.md changelog conventions.
+description: Read, create, and update Open Knowledge Format (OKF) knowledge bundles--wikis of markdown concept files with YAML frontmatter, per Google's OKF v0.1 spec. Use when browsing or consuming an OKF bundle, when asked to create a knowledge wiki for a codebase or data system, or when editing a directory of .md files that carry `type:` frontmatter alongside index.md/log.md files. Covers the frontmatter schema, bundle-root-relative linking, index.md maintenance, and log.md changelog conventions.
 ---
 
 # Open Knowledge Format (OKF) wikis
 
-OKF v0.1 represents knowledge as a **bundle**: a directory tree of markdown files. Every non-reserved `.md` file is one **concept** (a table, API, metric, module, playbook, …) with YAML frontmatter. `index.md` and `log.md` are reserved filenames and must never be used for concepts. Full spec: [references/SPEC.md](references/SPEC.md).
+OKF v0.1 represents knowledge as a **bundle**: a directory tree of markdown files. Every non-reserved `.md` file is one **concept** (a table, API, metric, module, playbook, ...) with YAML frontmatter. `index.md` and `log.md` are reserved filenames and must never be used for concepts. Full spec: [references/SPEC.md](references/SPEC.md).
 
 ## The `okf` CLI
 
 This skill bundles a zero-dependency CLI (requires `bun` and `git`): [scripts/okf.ts](scripts/okf.ts), normally on PATH as `okf` (`~/.local/bin/okf`). If not on PATH, run `bun <skill-dir>/scripts/okf.ts`. See `okf --help` for details.
 
-- `okf init [path]` — bundle skeleton; plants `okf_version` and `source_commit`
-- `okf validate [--strict] [--json]` — spec conformance; broken links are warnings
-- `okf index [--write] [--json]` — detect index.md drift. `--write` regenerates in a tool-owned format (grouped by `type`) and overwrites hand-curated sections — fix drift by hand instead when indexes are curated
-- `okf log "<msg>" [--action Creation] [--dir <path>]` — prepend changelog entry
-- `okf stale [--json]` / `okf mark-synced [rev]` — source drift (see below)
+- `okf init [path]` - bundle skeleton; plants `okf_version` and `source_commit`
+- `okf validate [--strict] [--json]` - spec conformance; broken links are warnings
+- `okf index [--write] [--json]` - detect index.md drift. `--write` regenerates in a tool-owned format (grouped by `type`) and overwrites hand-curated sections; fix drift by hand instead when indexes are curated
+- `okf log "<msg>" [--action Creation] [--dir <path>]` - prepend changelog entry
+- `okf stale [--json]` / `okf mark-synced [rev]` - source drift (see below)
 
 All commands accept `--root <path>`; by default the bundle root is discovered by walking up to the nearest `index.md` declaring `okf_version`.
 
 ## Finding the bundle root
 
-Establish the bundle root before doing anything else. It is the topmost directory of the wiki — usually where a root `index.md` lives, ideally one declaring `okf_version: "0.1"` in frontmatter (the root `index.md` is the only index file permitted to have frontmatter, and only for that key).
+Establish the bundle root before doing anything else. It is the topmost directory of the wiki--usually where a root `index.md` lives, ideally one declaring `okf_version: "0.1"` in frontmatter (the root `index.md` is the only index file permitted to have frontmatter, and only for that key).
 
 Links starting with `/` (e.g. `[customers](/tables/customers.md)`) resolve relative to the **bundle root**, not the filesystem or git repo root.
 
 ## Reading a bundle
 
 1. Start at the root `index.md` and follow links toward what you need (progressive disclosure). Do not bulk-read every file.
-2. A concept's ID is its path minus `.md`: `tables/users.md` → `tables/users`.
-3. Consume permissively — none of these are errors: unknown `type` values, missing optional frontmatter fields, unrecognized frontmatter keys, broken links (they may mark not-yet-written knowledge), missing `index.md` (synthesize a listing by scanning frontmatter instead).
-4. Links are untyped relationship edges; the surrounding prose carries the semantics (joins-with, depends-on, …).
+2. A concept's ID is its path minus `.md`: `tables/users.md` -> `tables/users`.
+3. Consume permissively; none of these are errors: unknown `type` values, missing optional frontmatter fields, unrecognized frontmatter keys, broken links (they may mark not-yet-written knowledge), missing `index.md` (synthesize a listing by scanning frontmatter instead).
+4. Links are untyped relationship edges; the surrounding prose carries the semantics (joins-with, depends-on, ...).
 
 ## Creating a bundle
 
@@ -52,7 +52,7 @@ Organize subdirectories by whatever grouping fits the domain. Use lowercase hyph
 ---
 type: <Kind of concept>            # REQUIRED, e.g. "API Endpoint", "Module", "Playbook"
 title: <Display name>
-description: <One sentence — copied verbatim into index.md entries>
+description: <One sentence; copied verbatim into index.md entries>
 resource: <Canonical URI of the underlying asset; omit for abstract concepts>
 tags: [tag1, tag2]
 timestamp: 2026-07-11T00:00:00Z    # ISO 8601, last meaningful change
@@ -62,7 +62,7 @@ timestamp: 2026-07-11T00:00:00Z    # ISO 8601, last meaningful change
 - `type` has no central registry. Pick short, self-explanatory noun phrases and stay consistent within the bundle.
 - Prefer structural markdown in the body (tables, lists, fenced code blocks) over prose. Conventional section headings, used when applicable: `# Schema` (fields/columns), `# Examples`, `# Citations`.
 - Cross-link liberally using the bundle-root-absolute form: `[orders](/tables/orders.md)`. Linking to a concept that doesn't exist yet is allowed and marks knowledge worth writing.
-- Citations are numbered under `# Citations` at the bottom: `[1] [Source title](https://…)`.
+- Citations are numbered under `# Citations` at the bottom: `[1] [Source title](https://...)`.
 
 ## index.md format
 
@@ -87,7 +87,7 @@ Each directory's `index.md` lists its contents, grouped under headings:
 
 Date headings are ISO `YYYY-MM-DD`, newest first. Conventional bold prefixes: `**Initialization**`, `**Creation**`, `**Update**`, `**Deprecation**`.
 
-## After ANY change to a bundle — checklist
+## After ANY change to a bundle: checklist
 
 1. Preserve frontmatter keys you don't recognize; never strip them.
 2. Bump `timestamp` on every concept you meaningfully changed.
@@ -98,7 +98,7 @@ Date headings are ISO `YYYY-MM-DD`, newest first. Conventional bold prefixes: `*
 
 ## Keeping wikis current
 
-The bundle-root `index.md` frontmatter records `source_commit`: the source-repo commit the wiki last absorbed (a producer extension key — spec conformant; other OKF tools ignore it). When the wiki lives outside the repo it documents, `source_repo` alongside it points at that repo.
+The bundle-root `index.md` frontmatter records `source_commit`: the source-repo commit the wiki last absorbed (a producer extension key; spec conformant, and other OKF tools ignore it). When the wiki lives outside the repo it documents, `source_repo` alongside it points at that repo.
 
 When a session changes code or systems an OKF bundle documents, or when asked to bring a wiki up to date:
 

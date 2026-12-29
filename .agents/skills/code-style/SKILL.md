@@ -18,7 +18,7 @@ This is the rule agents break most often, so it comes first and it is enforced m
 - **A comment that introduces a block sits directly on top of it.** The blank line goes above the comment, never between the comment and the code it describes. A gap holding only a comment is still a missing blank line, and a blank line under a comment is padding.
 - **The only exemption is a short guard**: an `if` with no `else`, or a loop, whose header and single simple body statement fit on one line each (`if x is None:` / `return`, `if (!ok) throw new Error(...)`, `for (const p of paths) seen.add(p)`). Guards may stack against their neighbours. A wrapped condition, a body statement that wraps (a multi-line `raise` or `throw`), two body statements, a nested block, or an `else` makes it a block that gets padded. A `with` is never a guard. Overload signatures (`@overload`, TS overload declarations) stack against each other and their implementation.
 - **A `return` after two or more statements gets its own paragraph.** `limits.set(filename, limit)` then `return limit` may stay together, but after `const config = normalize(raw)` and `cache.set(path, config)`, `return config` gets a blank line above it. Guards count toward the group, and this holds even in a short body. The one exception is a dispatch chain: a fallback `return` directly under guards that all return or raise stays with them, since the chain reads as one decision table.
-- **Never write more than about eight consecutive statements without a blank line.** If you have, you skipped a seam. Find it: setup, loop, check, result. Uniform runs (all imports, all assignments or declarations, repeated calls on the same object such as `parser.add_argument(...)`) are one group however long they are.
+- **Never write more than about eight consecutive statements without a blank line.** If you have, you skipped a group boundary. Find it: setup, loop, check, result. Uniform runs (all imports, all assignments or declarations, repeated calls on the same object such as `parser.add_argument(...)`) are one group however long they are.
 - **Blank lines separate groups; they are not padding.** One blank line, not two, inside a body. No blank line directly under a header or `{`, directly above a closing `}`, or between a clause's body and its `else`/`elif`/`except`/`finally`. A body of at most three one-line simple statements reads as one group, so it gets no internal blank line at all, apart from the one above a `return` that follows two statements. The blank lines are for the reader's eye, not for stretching a short function.
 
 Wrong, in either language:
@@ -124,7 +124,7 @@ However: if there is a nicer way and the effort to change it is not significant,
 
 - **Don't extract a function that's used once** unless it names a genuinely non-obvious step or removes deep nesting. A one-shot helper usually just adds a layer to chase.
 - **No pass-through one-liners.** A function that only renames or forwards to another function should be inlined and deleted.
-- **A function justifies itself** by one of: reuse, a name that documents non-obvious intent, or a real testing/composition seam. "It's more granular" is not a justification.
+- **A function justifies itself** by one of: reuse, a name that documents non-obvious intent, or a real testing or composition boundary. "It's more granular" is not a justification.
 - **YAGNI.** No parameters, options, config hooks, or interfaces added "in case we need them later." Build for what's in front of you; generalize when the second real caller appears.
 
 ## Be honest with the tools
@@ -136,7 +136,7 @@ However: if there is a nicer way and the effort to change it is not significant,
 
 ## Code shape smells
 
-- **Data clumps**: always passing `(userId, orgId, accountId)` together → make a struct. Same for `(start, end)`, `(x, y)`, `(key, value)`.
+- **Data clumps**: always passing `(userId, orgId, accountId)` together calls for a struct. Same for `(start, end)`, `(x, y)`, `(key, value)`.
 - Code clumps: see [Blank lines are not optional](#blank-lines-are-not-optional). Not a smell to tolerate in existing code; a defect to fix in yours.
 - Don't return different shapes from one function (sometimes a list, sometimes a single item, sometimes `null`). Pick one, or expose two functions.
 - Rely on invariants in the code. If an argument is typed `usize`, there is no need for a `if (arg < 0)`. If an argument is typed as an `int`, don't "make sure", believe it, and let the type checker bring up issues. If a function is called after some invariants are checked, don't recheck inside the function. Either avoid the pre-call check, or remove it from the function and document that invariant in the function's docstring.
@@ -199,7 +199,7 @@ This is the part that separates competent from good.
 
 ## Stay in scope
 
-- **Do what was asked--and the cleanup it directly requires--but don't gold-plate.** Don't refactor unrelated code, rename things wholesale, or "while I'm here" your way into a sprawling diff.
+- **Do what was asked--and the cleanup it directly requires--but don't add more than the job needs.** Don't refactor unrelated code, rename things wholesale, or "while I'm here" your way into a sprawling diff.
 - **Keep diffs surgical.** A reviewer should be able to see exactly what changed and why. Smaller, focused changes over large opportunistic ones.
 - **Leave it at least as clean as you found it**, but separate genuine drive-by improvements from the task and call them out rather than burying them.
 

@@ -22,7 +22,7 @@ I see only one-line summaries, not your reasoning. Before any tool call whose pu
 ## Write plain replies
 
 - Apply the `unslop` skill to *all* replies and prose artifacts.
-- Don't tell me what you *didn't* do; tell me what you *did*. If you do mention something you didn't do, there had better be a good reason for bringing it up; don't waste my time.
+- Don't list unrequested work you skipped; tell me what you did. (Verification gaps under "Verify proportionally" are the exception--always report relevant checks that didn't run.)
 - When writing or editing Markdown, follow the source-line and wrapping policy in `~/.agents/skills/unslop/SKILL.md#markdown`.
 - Cut mannered prose: stock openings, praise, fake enthusiasm, throat-clearing, and generic conclusions.
 - Prefer concrete claims, ordinary words, active voice, and the real name of the thing. Do not borrow vocabulary from existing agent-written prose. When you mean a specific interface, user path, test script, setup code, or extra work, name it.
@@ -53,7 +53,7 @@ I see only one-line summaries, not your reasoning. Before any tool call whose pu
 
 ## Watch the clock
 
-Provider outages are not a reason to repeat completed work. Let the agent harness handle its bounded retries. If they fail, report the blocker and keep the current task, completed tool results, and next action. Do not switch providers automatically unless I have authorized a fallback order. Do not rerun a state-changing tool just because the response after it failed. When you resume, check whether an uncertain side effect already happened before retrying it.
+Provider outages are not a reason to repeat completed work. Let the runtime handle its bounded retries. If they fail, report the blocker and keep the current task, completed tool results, and next action. Do not switch providers automatically unless I have authorized a fallback order. Do not rerun a state-changing tool just because the response after it failed. When you resume, check whether an uncertain side effect already happened before retrying it.
 
 If a request that should be small has you thinking or exploring for a long time, re-check the scope and explain what is uncertain. Answer what you have established. Do not trade accuracy for a quick guess, and do not leave me watching unexplained work.
 

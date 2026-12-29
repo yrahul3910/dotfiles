@@ -254,7 +254,7 @@ install_scripts() {
 setup_agent_skills() {
     step "Setting up agent skills..."
     mkdir -p "$HOME/.local/bin"
-    ln -sf "$REPO/.pi/agent/skills/okf/scripts/okf.ts" "$HOME/.local/bin/okf"
+    ln -sf "$REPO/.agents/skills/okf/scripts/okf.ts" "$HOME/.local/bin/okf"
     uv tool install -e "$REPO/.agents/skills/no-sloppy"
     bun install --cwd "$REPO/.agents/skills/no-slop-ts" --frozen-lockfile
     ln -sf "$REPO/.agents/skills/no-slop-ts/check.ts" "$HOME/.local/bin/no-slop-ts"
