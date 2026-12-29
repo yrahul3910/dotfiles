@@ -77,6 +77,7 @@ Here are the keybindings in tmux/tmux-sessionizer:
 * `<M-1>` through `<M-4>` let you go to the first (through fourth) window.
 * `<C-a>S` swaps your current window with another (based on input).
 * `<M-S-h>` and `<M-S-l>` switch between the left and right panes, if there's a split.
+* `<C-a><Tab>` uses the new fuzzy switcher from 3.8
 
 ## Karabiner-Elements
 

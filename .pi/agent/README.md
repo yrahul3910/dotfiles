@@ -51,7 +51,7 @@ This is currently disabled since it breaks the arrow key navigation functionalit
 Shared skills live under `~/.agents/skills/` so Pi and other coding agents use one copy:
 
 * `code-style` - code-quality rules plus language-specific references.
-* `explain-change` - explicit-only guide to an existing code change with focused inline diffs.
+* `explain-change` - guided walkthrough of a branch, commit range, or uncommitted diff. Explicit-only: run `/skill:explain-change [scope]` in Pi, `/explain-change` in Claude Code, or `$explain-change` in Codex.
 * `grilling` - resolve material decisions before planning or implementing a large feature.
 * `no-slop-ts` - deterministic changed-line checks for TypeScript and JavaScript.
 * `no-sloppy` - deterministic changed-line checks for Python.
@@ -65,6 +65,8 @@ Shared skills live under `~/.agents/skills/` so Pi and other coding agents use o
 Pi and Claude Code only (needs the `critic` subagent):
 
 * `design-doc` - write design documents and run the `critic` review loop. Lives under `~/.pi/agent/skills/` with `.claude/skills/design-doc` linked to it.
+
+Codex skips symlinked `SKILL.md` files, which is how `stow --no-folding` installs these, so `.codex/skills/` links each skill's whole directory. Add a link there for each new shared skill Codex should see. Codex also ignores `disable-model-invocation`; explicit-only skills need `allow_implicit_invocation: false` in `agents/openai.yaml` too. `experiment-loop` has no Codex link because it needs Pi's background terminals.
 
 `critic` is defined twice, in `.pi/agent/agents/critic.md` for Pi and `.claude/agents/critic.md` for Claude Code, because their frontmatter differs. When you change its instructions, copy the change to the other file.
 
@@ -118,5 +120,6 @@ Neovim uses the first available formatter for TypeScript and Python: Prettier th
 * `background-terminals` extension from [davis7dotsh/my-pi-setup](https://github.com/davis7dotsh/my-pi-setup/tree/main/extensions/background-terminals).
 * `clipboard-image` extension from [samfoy/pi-essentials](https://github.com/samfoy/pi-essentials/blob/master/src/clipboard-image.ts).
 * `vim` extension from [annapurna-himal/pi-vim-editor](https://github.com/annapurna-himal/pi-vim-editor/blob/main/index.ts).
+* `explain-change` adapted from Delta's skill of the same name.
 * `unslop` adapted from [cursor/plugins pstack](https://github.com/cursor/plugins/tree/main/pstack/skills/unslop).
 * `grilling`, `wait-what`, and `writing-for-agents` adapted from [mattpocock/skills](https://github.com/mattpocock/skills).
